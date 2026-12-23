@@ -88,7 +88,7 @@ import me.helix.ai.ui.context.LocalNavController
 import me.helix.ai.ui.context.LocalToaster
 import me.helix.ai.ui.theme.CustomColors
 import me.rerere.ui.components.FormItem
-import me.rerere.ui.components.RikkaConfirmDialog
+import me.rerere.ui.components.HelixConfirmDialog
 import me.rerere.ui.components.Switch
 import me.rerere.ui.components.SwitchSize
 import me.rerere.ui.toast.ToastType
@@ -303,7 +303,7 @@ private fun McpBasicSettingsTab(
         }
     }
 
-    RikkaConfirmDialog(
+    HelixConfirmDialog(
         show = showDeleteDialog,
         title = stringResource(R.string.confirm_delete),
         confirmText = stringResource(R.string.delete),

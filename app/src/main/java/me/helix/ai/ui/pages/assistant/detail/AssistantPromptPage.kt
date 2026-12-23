@@ -97,7 +97,7 @@ import me.helix.ai.utils.UiState
 import me.helix.ai.utils.insertAtCursor
 import me.helix.ai.utils.onError
 import me.helix.ai.utils.onSuccess
-import me.rerere.ui.components.RikkaConfirmDialog
+import me.rerere.ui.components.HelixConfirmDialog
 import me.rerere.ui.components.Select
 import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
@@ -723,7 +723,7 @@ private fun AssistantRegexCard(
         }
     }
 
-    RikkaConfirmDialog(
+    HelixConfirmDialog(
         show = showDeleteDialog,
         title = stringResource(R.string.confirm_delete),
         confirmText = stringResource(R.string.delete),

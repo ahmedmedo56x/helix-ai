@@ -90,7 +90,7 @@ import me.helix.ai.ui.context.LocalToaster
 import me.helix.ai.ui.theme.CustomColors
 import me.helix.ai.utils.toMessageTimeString
 import me.helix.ai.utils.writeClipboardText
-import me.rerere.ui.components.RikkaConfirmDialog
+import me.rerere.ui.components.HelixConfirmDialog
 import me.rerere.ui.components.Tooltip
 import java.io.File
 import java.time.Duration
@@ -641,7 +641,7 @@ private fun RecordActions(
         }
     }
 
-    RikkaConfirmDialog(
+    HelixConfirmDialog(
         show = confirmCancel,
         title = stringResource(R.string.media_creation_page_stop_waiting_title),
         confirmText = stringResource(R.string.media_creation_page_stop_waiting),
@@ -655,7 +655,7 @@ private fun RecordActions(
         Text(stringResource(R.string.media_creation_page_stop_waiting_text))
     }
 
-    RikkaConfirmDialog(
+    HelixConfirmDialog(
         show = confirmDelete,
         title = stringResource(R.string.confirm_delete),
         confirmText = stringResource(R.string.delete),

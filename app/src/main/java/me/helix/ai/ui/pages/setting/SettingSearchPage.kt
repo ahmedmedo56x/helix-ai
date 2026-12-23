@@ -58,7 +58,7 @@ import me.rerere.search.SearchService
 import me.rerere.search.SearchServiceOptions
 import me.rerere.ui.components.FormItem
 import me.rerere.ui.components.OutlinedNumberInput
-import me.rerere.ui.components.RikkaConfirmDialog
+import me.rerere.ui.components.HelixConfirmDialog
 import org.koin.androidx.compose.koinViewModel
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyListState
@@ -172,7 +172,7 @@ fun SettingSearchPage(vm: SettingVM = koinViewModel()) {
         )
     }
 
-    RikkaConfirmDialog(
+    HelixConfirmDialog(
         show = deleteTarget != null,
         title = stringResource(R.string.confirm_delete),
         confirmText = stringResource(R.string.delete),

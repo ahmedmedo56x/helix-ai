@@ -86,7 +86,7 @@ import me.helix.ai.ui.components.nav.BackButton
 import me.helix.ai.ui.context.LocalNavController
 import me.helix.ai.ui.context.LocalToaster
 import me.helix.ai.ui.hooks.heroContainer
-import me.rerere.ui.components.RikkaConfirmDialog
+import me.rerere.ui.components.HelixConfirmDialog
 import me.rerere.ui.components.Tooltip
 import org.koin.androidx.compose.koinViewModel
 import org.koin.core.parameter.parametersOf
@@ -242,7 +242,7 @@ fun MediaCreationPage(id: String) {
         )
     }
 
-    RikkaConfirmDialog(
+    HelixConfirmDialog(
         show = confirmDeleteSelected,
         title = stringResource(R.string.confirm_delete),
         confirmText = stringResource(R.string.delete),
@@ -256,7 +256,7 @@ fun MediaCreationPage(id: String) {
         Text(stringResource(R.string.media_creation_page_delete_selected_text, selectedNodes?.size ?: 0))
     }
 
-    RikkaConfirmDialog(
+    HelixConfirmDialog(
         show = showUploadDialog,
         title = stringResource(R.string.media_creation_page_upload_dialog_title),
         confirmText = stringResource(R.string.media_creation_page_go_configure),

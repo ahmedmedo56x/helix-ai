@@ -47,7 +47,7 @@ import me.helix.ai.ui.components.ui.ItemAction
 import me.helix.ai.ui.components.ui.ItemActionMenu
 import me.helix.ai.ui.theme.CustomColors
 import me.helix.ai.utils.plus
-import me.rerere.ui.components.RikkaConfirmDialog
+import me.rerere.ui.components.HelixConfirmDialog
 import org.koin.androidx.compose.koinViewModel
 
 @Composable
@@ -129,7 +129,7 @@ fun QuickMessagesPage(vm: QuickMessagesVM = koinViewModel()) {
         )
     }
 
-    RikkaConfirmDialog(
+    HelixConfirmDialog(
         show = deleteTarget != null,
         title = stringResource(R.string.quick_messages_page_delete_title),
         confirmText = stringResource(R.string.delete),

@@ -75,7 +75,7 @@ import me.helix.ai.ui.pages.setting.components.TTSProviderConfigure
 import me.helix.ai.ui.pages.setting.components.typeName
 import me.helix.ai.ui.theme.CustomColors
 import me.rerere.tts.provider.TTSProviderSetting
-import me.rerere.ui.components.RikkaConfirmDialog
+import me.rerere.ui.components.HelixConfirmDialog
 import org.koin.androidx.compose.koinViewModel
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyListState
@@ -257,7 +257,7 @@ private fun TTSProviderList(
         }
     }
 
-    RikkaConfirmDialog(
+    HelixConfirmDialog(
         show = deleteTarget != null,
         title = stringResource(R.string.confirm_delete),
         confirmText = stringResource(R.string.delete),
@@ -330,7 +330,7 @@ private fun ASRProviderList(
         }
     }
 
-    RikkaConfirmDialog(
+    HelixConfirmDialog(
         show = deleteTarget != null,
         title = stringResource(R.string.confirm_delete),
         confirmText = stringResource(R.string.delete),

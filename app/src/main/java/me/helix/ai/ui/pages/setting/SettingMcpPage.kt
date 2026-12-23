@@ -82,7 +82,7 @@ import me.helix.ai.ui.context.LocalNavController
 import me.helix.ai.ui.theme.CustomColors
 import me.helix.ai.ui.theme.extendColors
 import me.helix.ai.utils.writeClipboardText
-import me.rerere.ui.components.RikkaConfirmDialog
+import me.rerere.ui.components.HelixConfirmDialog
 import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
 
@@ -369,7 +369,7 @@ private fun McpServerItem(
         }
     }
 
-    RikkaConfirmDialog(
+    HelixConfirmDialog(
         show = showDeleteDialog,
         title = stringResource(R.string.confirm_delete),
         confirmText = stringResource(R.string.delete),

@@ -56,7 +56,7 @@ import me.helix.ai.ui.hooks.heroContainer
 import me.helix.ai.ui.theme.CustomColors
 import me.helix.ai.utils.plus
 import me.helix.ai.utils.toMessageTimeString
-import me.rerere.ui.components.RikkaConfirmDialog
+import me.rerere.ui.components.HelixConfirmDialog
 import org.koin.androidx.compose.koinViewModel
 import java.io.File
 import java.time.ZoneId
@@ -138,7 +138,7 @@ fun MediaCreationSessionsPage(vm: MediaCreationSessionsVM = koinViewModel()) {
         )
     }
 
-    RikkaConfirmDialog(
+    HelixConfirmDialog(
         show = deleting != null,
         title = stringResource(R.string.confirm_delete),
         confirmText = stringResource(R.string.delete),

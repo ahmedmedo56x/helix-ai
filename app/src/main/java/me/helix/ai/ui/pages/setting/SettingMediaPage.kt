@@ -80,7 +80,7 @@ import me.helix.ai.ui.pages.setting.components.ProviderTypeSheet
 import me.helix.ai.ui.pages.setting.components.label
 import me.helix.ai.ui.pages.setting.components.typeName
 import me.helix.ai.ui.theme.CustomColors
-import me.rerere.ui.components.RikkaConfirmDialog
+import me.rerere.ui.components.HelixConfirmDialog
 import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
 import sh.calvin.reorderable.ReorderableItem
@@ -217,7 +217,7 @@ private fun MediaProviderList(
         }
     }
 
-    RikkaConfirmDialog(
+    HelixConfirmDialog(
         show = deleteTarget != null,
         title = stringResource(R.string.confirm_delete),
         confirmText = stringResource(R.string.delete),

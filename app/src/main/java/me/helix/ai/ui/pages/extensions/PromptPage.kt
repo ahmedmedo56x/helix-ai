@@ -111,7 +111,7 @@ import me.helix.ai.ui.hooks.useEditState
 import me.helix.ai.ui.theme.CustomColors
 import me.helix.ai.utils.plus
 import me.rerere.ui.components.FormItem
-import me.rerere.ui.components.RikkaConfirmDialog
+import me.rerere.ui.components.HelixConfirmDialog
 import me.rerere.ui.components.Select
 import org.koin.androidx.compose.koinViewModel
 import sh.calvin.reorderable.ReorderableColumn
@@ -376,7 +376,7 @@ private fun ModeInjectionCard(
         }
     }
 
-    RikkaConfirmDialog(
+    HelixConfirmDialog(
         show = showDeleteDialog,
         title = stringResource(R.string.confirm_delete),
         confirmText = stringResource(R.string.delete),
@@ -792,7 +792,7 @@ private fun LorebookCard(
         }
     }
 
-    RikkaConfirmDialog(
+    HelixConfirmDialog(
         show = showDeleteDialog,
         title = stringResource(R.string.confirm_delete),
         confirmText = stringResource(R.string.delete),

@@ -58,7 +58,7 @@ import me.helix.ai.ui.context.LocalNavController
 import me.helix.ai.utils.navigateToChatPage
 import me.helix.ai.utils.plus
 import me.helix.ai.utils.toLocalDateTime
-import me.rerere.ui.components.RikkaConfirmDialog
+import me.rerere.ui.components.HelixConfirmDialog
 import me.rerere.ui.components.Tooltip
 import org.koin.androidx.compose.koinViewModel
 import kotlin.uuid.Uuid
@@ -178,7 +178,7 @@ fun HistoryPage(vm: HistoryVM = koinViewModel()) {
         }
     }
 
-    RikkaConfirmDialog(
+    HelixConfirmDialog(
         show = showDeleteSelectedDialog,
         title = stringResource(R.string.confirm_delete),
         confirmText = stringResource(R.string.delete),

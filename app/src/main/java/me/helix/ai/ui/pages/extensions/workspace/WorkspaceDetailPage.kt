@@ -130,7 +130,7 @@ import me.helix.ai.ui.context.LocalNavController
 import me.helix.ai.ui.theme.CustomColors
 import me.helix.ai.utils.fileSizeToString
 import me.helix.ai.utils.writeClipboardText
-import me.rerere.ui.components.RikkaConfirmDialog
+import me.rerere.ui.components.HelixConfirmDialog
 import me.rerere.workspace.RootfsInstallProgress
 import me.rerere.workspace.RootfsInstallStage
 import me.rerere.workspace.WorkspaceFileEntry
@@ -408,7 +408,7 @@ fun WorkspaceDetailPage(id: String) {
     }
 
     deleteTarget?.let { entry ->
-        RikkaConfirmDialog(
+        HelixConfirmDialog(
             show = true,
             title = if (entry.isDirectory) stringResource(R.string.workspace_detail_delete_directory) else stringResource(R.string.workspace_detail_delete_file),
             confirmText = stringResource(R.string.common_delete),

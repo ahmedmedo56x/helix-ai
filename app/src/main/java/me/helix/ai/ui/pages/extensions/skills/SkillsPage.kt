@@ -80,7 +80,7 @@ import me.helix.ai.ui.context.LocalNavController
 import me.helix.ai.ui.context.LocalToaster
 import me.helix.ai.ui.theme.CustomColors
 import me.helix.ai.utils.plus
-import me.rerere.ui.components.RikkaConfirmDialog
+import me.rerere.ui.components.HelixConfirmDialog
 import org.koin.androidx.compose.koinViewModel
 
 @Composable
@@ -279,7 +279,7 @@ fun SkillsPage() {
         )
     }
 
-    RikkaConfirmDialog(
+    HelixConfirmDialog(
         show = deleteTarget != null,
         title = stringResource(R.string.skills_page_delete_title),
         confirmText = stringResource(R.string.delete),
@@ -293,7 +293,7 @@ fun SkillsPage() {
         Text(stringResource(R.string.skills_page_delete_message, deleteTarget?.name ?: ""))
     }
 
-    RikkaConfirmDialog(
+    HelixConfirmDialog(
         show = invalidDeleteTarget != null,
         title = stringResource(R.string.skills_page_delete_dir_title),
         confirmText = stringResource(R.string.delete),

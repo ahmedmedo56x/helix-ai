@@ -79,7 +79,7 @@ import me.helix.ai.ui.hooks.heroAnimation
 import me.helix.ai.ui.hooks.useEditState
 import me.helix.ai.ui.pages.assistant.detail.AssistantImporter
 import me.helix.ai.ui.theme.CustomColors
-import me.rerere.ui.components.RikkaConfirmDialog
+import me.rerere.ui.components.HelixConfirmDialog
 import org.koin.androidx.compose.koinViewModel
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyListState
@@ -244,7 +244,7 @@ fun AssistantPage(vm: AssistantVM = koinViewModel()) {
 
     AssistantCreationSheet(createState)
 
-    RikkaConfirmDialog(
+    HelixConfirmDialog(
         show = deleteTarget != null,
         title = stringResource(R.string.assistant_page_delete),
         confirmText = stringResource(R.string.delete),
@@ -258,7 +258,7 @@ fun AssistantPage(vm: AssistantVM = koinViewModel()) {
         Text(stringResource(R.string.assistant_page_delete_dialog_text))
     }
 
-    RikkaConfirmDialog(
+    HelixConfirmDialog(
         show = cloneTarget != null,
         title = stringResource(R.string.assistant_page_clone),
         confirmText = stringResource(R.string.confirm),

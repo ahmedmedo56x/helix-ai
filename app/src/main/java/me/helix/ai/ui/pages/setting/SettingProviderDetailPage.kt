@@ -146,7 +146,7 @@ import me.helix.ai.ui.theme.extendColors
 import me.helix.ai.utils.UiState
 import me.helix.ai.utils.formatNumber
 import me.helix.ai.utils.plus
-import me.rerere.ui.components.RikkaConfirmDialog
+import me.rerere.ui.components.HelixConfirmDialog
 import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
 import sh.calvin.reorderable.ReorderableItem
@@ -1429,7 +1429,7 @@ private fun ModelCard(
         }
     }
 
-    RikkaConfirmDialog(
+    HelixConfirmDialog(
         show = showDeleteDialog,
         title = stringResource(R.string.confirm_delete),
         confirmText = stringResource(R.string.delete),

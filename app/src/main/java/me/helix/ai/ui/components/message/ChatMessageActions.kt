@@ -64,7 +64,7 @@ import me.helix.ai.utils.extractQuotedContentAsText
 import me.helix.ai.utils.removeBracketedContent
 import me.helix.ai.utils.toLocalString
 import me.helix.ai.utils.toMessageTimeString
-import me.rerere.ui.components.RikkaConfirmDialog
+import me.rerere.ui.components.HelixConfirmDialog
 import java.util.Locale
 
 @Composable
@@ -202,7 +202,7 @@ fun ColumnScope.ChatMessageActionButtons(
     }
 
     // Regenerate confirmation dialog
-    RikkaConfirmDialog(
+    HelixConfirmDialog(
         show = showRegenerateConfirm,
         title = stringResource(R.string.regenerate),
         confirmText = stringResource(R.string.confirm),

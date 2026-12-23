@@ -67,7 +67,7 @@ import me.helix.ai.ui.context.LocalToaster
 import me.helix.ai.ui.theme.CustomColors
 import me.helix.ai.utils.fileSizeToString
 import me.helix.ai.utils.plus
-import me.rerere.ui.components.RikkaConfirmDialog
+import me.rerere.ui.components.HelixConfirmDialog
 import org.koin.androidx.compose.koinViewModel
 
 @Composable
@@ -172,7 +172,7 @@ fun SkillDetailPage(skillName: String) {
         )
     }
 
-    RikkaConfirmDialog(
+    HelixConfirmDialog(
         show = deleteTarget != null,
         title = stringResource(R.string.skill_detail_page_delete_file),
         confirmText = stringResource(R.string.delete),

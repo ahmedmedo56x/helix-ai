@@ -66,7 +66,7 @@ import me.helix.ai.ui.components.ui.switchItem
 import me.helix.ai.ui.context.LocalNavController
 import me.helix.ai.ui.pages.memory.resultText
 import me.helix.ai.ui.theme.CustomColors
-import me.rerere.ui.components.RikkaConfirmDialog
+import me.rerere.ui.components.HelixConfirmDialog
 import org.koin.androidx.compose.koinViewModel
 import org.koin.core.parameter.parametersOf
 import kotlin.time.Duration
@@ -415,7 +415,7 @@ private fun MemoryFilesTab(
         }
     }
 
-    RikkaConfirmDialog(
+    HelixConfirmDialog(
         show = pendingDeleteMemory != null,
         title = stringResource(R.string.confirm_delete),
         confirmText = stringResource(R.string.confirm),

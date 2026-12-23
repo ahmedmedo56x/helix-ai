@@ -97,7 +97,7 @@ import me.helix.ai.ui.context.LocalToaster
 import me.helix.ai.ui.theme.CustomColors
 import me.helix.ai.utils.ImageUtils
 import me.helix.ai.utils.plus
-import me.rerere.ui.components.RikkaConfirmDialog
+import me.rerere.ui.components.HelixConfirmDialog
 import org.koin.androidx.compose.koinViewModel
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyListState
@@ -247,7 +247,7 @@ fun SettingProviderPage(vm: SettingVM = koinViewModel()) {
         }
     }
 
-    RikkaConfirmDialog(
+    HelixConfirmDialog(
         show = deleteTarget != null,
         title = stringResource(R.string.confirm_delete),
         confirmText = stringResource(R.string.delete),

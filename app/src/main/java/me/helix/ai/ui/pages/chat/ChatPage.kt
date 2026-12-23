@@ -57,7 +57,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import me.rerere.ui.components.RikkaConfirmDialog
+import me.rerere.ui.components.HelixConfirmDialog
 import me.rerere.ui.toast.ToastType
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeSource
@@ -531,7 +531,7 @@ private fun ChatPageContent(
             )
         }
 
-        RikkaConfirmDialog(
+        HelixConfirmDialog(
             show = showDeleteConfirm,
             title = stringResource(R.string.confirm_delete),
             confirmText = stringResource(R.string.delete),

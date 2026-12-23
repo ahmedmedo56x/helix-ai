@@ -81,7 +81,7 @@ import me.helix.ai.ui.theme.CustomColors
 import me.helix.ai.ui.theme.CustomTheme
 import me.helix.ai.ui.theme.LocalDarkMode
 import me.helix.ai.utils.plus
-import me.rerere.ui.components.RikkaConfirmDialog
+import me.rerere.ui.components.HelixConfirmDialog
 import org.koin.androidx.compose.koinViewModel
 import kotlin.math.roundToInt
 import kotlin.uuid.Uuid
@@ -288,7 +288,7 @@ fun SettingThemePage(vm: SettingVM = koinViewModel()) {
         )
     }
 
-    RikkaConfirmDialog(
+    HelixConfirmDialog(
         show = deletingTheme != null,
         title = stringResource(R.string.setting_theme_page_delete_theme_title),
         confirmText = stringResource(android.R.string.ok),

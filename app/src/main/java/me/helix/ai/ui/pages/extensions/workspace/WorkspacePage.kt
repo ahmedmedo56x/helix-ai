@@ -53,7 +53,7 @@ import me.helix.ai.ui.components.ui.ItemActionMenu
 import me.helix.ai.ui.context.LocalNavController
 import me.helix.ai.ui.theme.CustomColors
 import me.helix.ai.utils.plus
-import me.rerere.ui.components.RikkaConfirmDialog
+import me.rerere.ui.components.HelixConfirmDialog
 import org.koin.androidx.compose.koinViewModel
 
 @Composable
@@ -165,7 +165,7 @@ fun WorkspacePage(vm: WorkspaceVM = koinViewModel()) {
         )
     }
 
-    RikkaConfirmDialog(
+    HelixConfirmDialog(
         show = deleteTarget != null,
         title = stringResource(R.string.workspace_page_delete),
         confirmText = stringResource(R.string.common_delete),

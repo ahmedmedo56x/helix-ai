@@ -64,7 +64,7 @@ import me.helix.ai.ui.pages.setting.components.MediaGenerationProviderBasicConfi
 import me.helix.ai.ui.pages.setting.components.MediaGenerationProviderModelsConfigure
 import me.helix.ai.ui.pages.setting.components.typeName
 import me.helix.ai.ui.theme.CustomColors
-import me.rerere.ui.components.RikkaConfirmDialog
+import me.rerere.ui.components.HelixConfirmDialog
 import me.rerere.ui.toast.ToastType
 import org.koin.androidx.compose.koinViewModel
 import kotlin.uuid.Uuid
@@ -227,7 +227,7 @@ fun SettingMediaProviderDetailPage(id: Uuid, vm: SettingVM = koinViewModel()) {
         }
     }
 
-    RikkaConfirmDialog(
+    HelixConfirmDialog(
         show = showDeleteDialog,
         title = stringResource(R.string.confirm_delete),
         confirmText = stringResource(R.string.delete),
