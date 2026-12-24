@@ -72,11 +72,11 @@ class AwsSignatureV4Test {
         ).substringBefore('?')
 
         assertEquals(
-            "https://helix-hub.oss-cn-beijing.aliyuncs.com/helix_uploads/a.png",
+            "https://rikka-hub.oss-cn-beijing.aliyuncs.com/rikkahub_uploads/a.png",
             url("oss-cn-beijing.aliyuncs.com"),
         )
         // 显式写了 http:// 的（内网自建服务）保持不变
-        assertEquals("http://helix-hub.minio.lan:9000/helix_uploads/a.png", url("http://minio.lan:9000"))
+        assertEquals("http://rikka-hub.minio.lan:9000/helix_uploads/a.png", url("http://minio.lan:9000"))
         assertEquals(S3Config(), S3Config().withHttpsByDefault())
     }
 

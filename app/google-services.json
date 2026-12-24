@@ -1,8 +1,8 @@
 {
   "project_info": {
     "project_number": "000000000000",
-    "project_id": "helix-ai",
-    "storage_bucket": "helix-ai.appspot.com"
+    "project_id": "helix-ai-auth",
+    "storage_bucket": "helix-ai-auth.appspot.com"
   },
   "client": [
     {

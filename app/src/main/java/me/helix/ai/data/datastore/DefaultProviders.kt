@@ -94,7 +94,7 @@ val DEFAULT_PROVIDERS = listOf(
                         "APIMart 是专注 AI 图片/视频生成的低价 API 平台，GPT-Image-2 低至 $0.006/张，1 美元可出图 160+ 张。图片、视频一套异步 API 通吃，提交任务拿 ID、回调取结果，跑批万张不超时、换模型不改代码。按量付费、无月费。"
                     )
                     appendLine()
-                    withLink(LinkAnnotation.Url("https://go.apimart.ai/gh-helix")) {
+                    withLink(LinkAnnotation.Url("https://go.apimart.ai/gh-rikkahub")) {
                         withStyle(SpanStyle(MaterialTheme.colorScheme.primary)) {
                             append("通过此注册链接注册即可开用")
                         }
@@ -333,7 +333,7 @@ val DEFAULT_PROVIDERS = listOf(
                     append("钠API（naapi.cc）是 OpenAI 兼容的 LLM 网关，以优惠价格提供 OpenAI、Anthropic、Google 等 300+ 模型访问")
                     appendLine()
                     append("官网：")
-                    withLink(LinkAnnotation.Url("https://naapi.cc/register?aff=helix")) {
+                    withLink(LinkAnnotation.Url("https://naapi.cc/register?aff=rikkahub")) {
                         withStyle(SpanStyle(MaterialTheme.colorScheme.primary)) {
                             append("https://naapi.cc")
                         }
@@ -365,13 +365,13 @@ val DEFAULT_PROVIDERS = listOf(
                 text = buildAnnotatedString {
                     append("免注册打开直接试聊！支持 Gemini、DeepSeek、Claude、入梦等主力模型，包月不限次数畅聊，注册签到还送免费额度。")
                     appendLine()
-                    withLink(LinkAnnotation.Url("https://go.toter.me/buy?from=helix")) {
+                    withLink(LinkAnnotation.Url("https://go.toter.me/buy?from=rikkahub")) {
                         withStyle(SpanStyle(MaterialTheme.colorScheme.primary)) {
                             append("开通包月无限卡")
                         }
                     }
                     appendLine()
-                    withLink(LinkAnnotation.Url("https://go.toter.me/helix?from=helix")) {
+                    withLink(LinkAnnotation.Url("https://go.toter.me/rikkahub?from=rikkahub")) {
                         withStyle(SpanStyle(MaterialTheme.colorScheme.primary)) {
                             append("官网 / 免费领额度")
                         }

@@ -47,7 +47,7 @@ val RECOMMENDED_PROVIDERS: List<ProviderSetting> = listOf(
                 DescriptionLink(
                     prefix = "官网：",
                     text = "https://naapi.cc",
-                    url = "https://naapi.cc/register?aff=helix"
+                    url = "https://naapi.cc/register?aff=rikkahub"
                 ),
                 DescriptionLink(
                     prefix = "充值：",
@@ -69,7 +69,7 @@ val RECOMMENDED_PROVIDERS: List<ProviderSetting> = listOf(
         description = {
             FullDescription(
                 text = "APIMart 是专注 AI 图片/视频生成的低价 API 平台，GPT-Image-2 低至 $0.006/张，1 美元可出图 160+ 张。图片、视频一套异步 API 通吃，提交任务拿 ID、回调取结果，跑批万张不超时、换模型不改代码。按量付费、无月费。",
-                DescriptionLink(text = "通过此注册链接注册即可开用", url = "https://go.apimart.ai/gh-helix"),
+                DescriptionLink(text = "通过此注册链接注册即可开用", url = "https://go.apimart.ai/gh-rikkahub"),
             )
         },
         shortDescription = {
@@ -107,8 +107,8 @@ val RECOMMENDED_PROVIDERS: List<ProviderSetting> = listOf(
         description = {
             FullDescription(
                 text = "免注册打开直接试聊！支持 Gemini、DeepSeek、Claude、入梦等主力模型，包月不限次数畅聊，注册签到还送免费额度。",
-                DescriptionLink(text = "开通包月无限卡", url = "https://go.toter.me/buy?from=helix"),
-                DescriptionLink(text = "官网 / 免费领额度", url = "https://go.toter.me/helix?from=helix"),
+                DescriptionLink(text = "开通包月无限卡", url = "https://go.toter.me/buy?from=rikkahub"),
+                DescriptionLink(text = "官网 / 免费领额度", url = "https://go.toter.me/rikkahub?from=rikkahub"),
             )
         },
         shortDescription = {

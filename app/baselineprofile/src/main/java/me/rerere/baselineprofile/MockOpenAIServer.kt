@@ -154,7 +154,7 @@ class MockOpenAIServer(private val port: Int = PORT) {
         private val REPLY = """
             ## 收到你的消息
 
-            这是一段由 **mock 接口** 返回的回复，用来覆盖 *流式渲染* 路径，包含 `行内代码`、~~删除线~~ 和[链接](https://github.com/helix/helix)。
+            这是一段由 **mock 接口** 返回的回复，用来覆盖 *流式渲染* 路径，包含 `行内代码`、~~删除线~~ 和[链接](https://github.com/rikkahub/rikkahub)。
 
             ### 要点
 

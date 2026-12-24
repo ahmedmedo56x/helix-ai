@@ -473,7 +473,7 @@ private fun CodeBlockPreview(
 ) {
     val state = rememberWebViewState(
         data = buildCodePreviewHtml(code = code, language = language),
-        baseUrl = "https://helix.local",
+        baseUrl = "https://rikkahub.local",
         mimeType = "text/html",
         settings = {
             builtInZoomControls = true
