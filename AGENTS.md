@@ -11,11 +11,11 @@ Built with Jetpack Compose, Kotlin, and follows Material 3 Expressive (MD3 Expre
 The UI follows Material 3 Expressive. New and reworked screens should match it rather than the older baseline
 Material 3 look (cards with dividers, plain forms).
 
-- The app theme is `MaterialExpressiveTheme` (app/src/main/java/me/rerere/helix/ui/theme/Theme.kt); prefer the
+- The app theme is `MaterialExpressiveTheme` (app/src/main/java/me/helix/ai/ui/theme/Theme.kt); prefer the
   expressive variants of components, shapes (`MaterialShapes`), emphasized typography (e.g. `titleSmallEmphasized`)
   and motion from `androidx.compose.material3` over hand-rolled equivalents.
 - Settings-style and form pages use segmented groups via `CardGroup` (
-  app/src/main/java/me/rerere/helix/ui/components/ui/CardGroup.kt) instead of a card with dividers.
+  app/src/main/java/me/helix/ai/ui/components/ui/CardGroup.kt) instead of a card with dividers.
 - Favor larger corner radii, filled/tonal containers, and whole-row click targets.
 
 ## Build, Test, and Development Commands
@@ -56,7 +56,7 @@ App 有一个 `distribution` 维度的 product flavor：`github`（默认）和 
 - **Assistant**: An assistant configuration with system prompts, model parameters, and conversation isolation. Each
   assistant maintains its own settings including temperature, context size, custom headers, tools, memory options, regex
   transformations, and prompt injections (mode/lorebook). Assistants provide isolated chat environments with specific
-  behaviors and capabilities. (app/src/main/java/me/rerere/helix/data/model/Assistant.kt)
+  behaviors and capabilities. (app/src/main/java/me/helix/ai/data/model/Assistant.kt)
 
 - **Conversation**: A persistent conversation thread between the user and an assistant. Each conversation maintains a
   list of MessageNodes in a tree structure to support message branching, along with metadata like title, creation time,
@@ -68,9 +68,9 @@ App 有一个 `distribution` 维度的 product flavor：`github`（默认）和 
   `ConversationSession` is the single source of truth: change a conversation through `ChatService` (which applies
   `session.update { latest -> ... }` and then `flush()`), never by saving a whole `Conversation` snapshot or one read
   back from the database; deleting also goes through `ChatService` so a running generation cannot re-insert it. (
-  app/src/main/java/me/rerere/helix/data/model/Conversation.kt,
-  app/src/main/java/me/rerere/helix/data/model/ConversationConfig.kt,
-  app/src/main/java/me/rerere/helix/service/ConversationSession.kt)
+  app/src/main/java/me/helix/ai/data/model/Conversation.kt,
+  app/src/main/java/me/helix/ai/data/model/ConversationConfig.kt,
+  app/src/main/java/me/helix/ai/service/ConversationSession.kt)
 
 - **UIMessage**: A platform-agnostic message abstraction that encapsulates chat messages with different types of content
   parts (text, images, documents, reasoning, tool calls/results, etc.). Each message has a role (USER, ASSISTANT,
@@ -80,7 +80,7 @@ App 有一个 `distribution` 维度的 product flavor：`github`（默认）和 
 - **MessageNode**: A container holding one or more UIMessages to implement message branching functionality. Each node
   maintains a list of alternative messages and tracks which message is currently selected (selectIndex). This enables
   users to regenerate responses and switch between different conversation branches, creating a tree-like conversation
-  structure. (app/src/main/java/me/rerere/helix/data/model/Conversation.kt)
+  structure. (app/src/main/java/me/helix/ai/data/model/Conversation.kt)
 
 - **Message Transformer**: A pipeline mechanism for transforming messages before sending to AI providers (
   InputMessageTransformer) or after receiving responses (OutputMessageTransformer). Transformers can modify message
@@ -95,7 +95,7 @@ App 有一个 `distribution` 维度的 product flavor：`github`（默认）和 
 
   Output transformers support `visualTransform()` for UI display during streaming and `onGenerationFinish()` for final
   processing after generation completes.
-  (app/src/main/java/me/rerere/helix/data/ai/transformers/Transformer.kt)
+  (app/src/main/java/me/helix/ai/data/ai/transformers/Transformer.kt)
 
 ## Internationalization
 

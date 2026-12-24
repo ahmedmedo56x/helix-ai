@@ -40,6 +40,7 @@ import me.helix.ai.ui.components.ui.CardGroupIcon
 import me.helix.ai.ui.context.LocalNavController
 import me.helix.ai.ui.context.Navigator
 import me.helix.ai.ui.theme.CustomColors
+import me.helix.ai.utils.plus
 import org.koin.compose.koinInject
 
 @Composable

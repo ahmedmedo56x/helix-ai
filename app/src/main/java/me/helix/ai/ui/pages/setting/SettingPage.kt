@@ -83,6 +83,7 @@ import me.helix.ai.ui.context.LocalNavController
 import me.helix.ai.ui.hooks.rememberColorMode
 import me.helix.ai.ui.theme.ColorMode
 import me.helix.ai.ui.theme.CustomColors
+import me.helix.ai.utils.plus
 import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
 
@@ -199,13 +200,13 @@ fun SettingPage(vm: SettingVM = koinViewModel()) {
                 CardGroup(title = { Text(stringResource(R.string.setting_category_customize)) }) {
                     item(
                         onClick = { navController.navigate(Screen.SettingPreferencesTheme) },
-                        leadingContent = { CardGroupIcon(HugeIcons.Moon02, containerColor, contentColor) },
+                        leadingContent = { CardGroupIcon(HugeIcons.Moon02, containerColor = containerColor, contentColor = contentColor) },
                         supportingContent = { Text(stringResource(R.string.setting_page_preferences_theme_desc)) },
                         headlineContent = { Text(stringResource(R.string.setting_page_preferences_theme)) },
                     )
                     item(
                         onClick = { navController.navigate(Screen.SettingPreferencesUI) },
-                        leadingContent = { CardGroupIcon(HugeIcons.LookTop, containerColor, contentColor) },
+                        leadingContent = { CardGroupIcon(HugeIcons.LookTop, containerColor = containerColor, contentColor = contentColor) },
                         supportingContent = { Text(stringResource(R.string.setting_page_preferences_ui_desc)) },
                         headlineContent = { Text(stringResource(R.string.setting_page_preferences_ui)) },
                     )
@@ -251,13 +252,13 @@ fun SettingPage(vm: SettingVM = koinViewModel()) {
                     }
                     item(
                         onClick = { navController.navigate(Screen.SettingPreferencesGeneral) },
-                        leadingContent = { CardGroupIcon(HugeIcons.Settings03, containerColor, contentColor) },
+                        leadingContent = { CardGroupIcon(HugeIcons.Settings03, containerColor = containerColor, contentColor = contentColor) },
                         supportingContent = { Text(stringResource(R.string.setting_page_preferences_general_desc)) },
                         headlineContent = { Text(stringResource(R.string.setting_page_preferences_general)) },
                     )
                     item(
                         onClick = { navController.navigate(Screen.SettingPreferences) },
-                        leadingContent = { CardGroupIcon(HugeIcons.SmartPhone01, containerColor, contentColor) },
+                        leadingContent = { CardGroupIcon(HugeIcons.SmartPhone01, containerColor = containerColor, contentColor = contentColor) },
                         supportingContent = { Text(stringResource(R.string.setting_page_preferences_desc)) },
                         headlineContent = { Text(stringResource(R.string.setting_page_preferences)) },
                     )
@@ -271,13 +272,13 @@ fun SettingPage(vm: SettingVM = koinViewModel()) {
                 CardGroup(title = { Text(stringResource(R.string.setting_category_models)) }) {
                     item(
                         onClick = { navController.navigate(Screen.SettingModels) },
-                        leadingContent = { CardGroupIcon(HugeIcons.AiMagic, containerColor, contentColor) },
+                        leadingContent = { CardGroupIcon(HugeIcons.AiMagic, containerColor = containerColor, contentColor = contentColor) },
                         supportingContent = { Text(stringResource(R.string.setting_page_default_model_desc)) },
                         headlineContent = { Text(stringResource(R.string.setting_page_default_model)) },
                     )
                     item(
                         onClick = { navController.navigate(Screen.SettingProvider) },
-                        leadingContent = { CardGroupIcon(HugeIcons.Brain02, containerColor, contentColor) },
+                        leadingContent = { CardGroupIcon(HugeIcons.Brain02, containerColor = containerColor, contentColor = contentColor) },
                         supportingContent = { Text(stringResource(R.string.setting_page_providers_desc)) },
                         headlineContent = { Text(stringResource(R.string.setting_page_providers)) },
                     )
@@ -291,19 +292,19 @@ fun SettingPage(vm: SettingVM = koinViewModel()) {
                 CardGroup(title = { Text(stringResource(R.string.setting_category_agents)) }) {
                     item(
                         onClick = { navController.navigate(Screen.Assistant) },
-                        leadingContent = { CardGroupIcon(HugeIcons.LookTop, containerColor, contentColor) },
+                        leadingContent = { CardGroupIcon(HugeIcons.LookTop, containerColor = containerColor, contentColor = contentColor) },
                         supportingContent = { Text(stringResource(R.string.setting_page_assistant_desc)) },
                         headlineContent = { Text(stringResource(R.string.setting_page_assistant)) },
                     )
                     item(
                         onClick = { navController.navigate(Screen.SettingMcp) },
-                        leadingContent = { CardGroupIcon(HugeIcons.McpServer, containerColor, contentColor) },
+                        leadingContent = { CardGroupIcon(HugeIcons.McpServer, containerColor = containerColor, contentColor = contentColor) },
                         supportingContent = { Text(stringResource(R.string.setting_page_mcp_desc)) },
                         headlineContent = { Text(stringResource(R.string.setting_page_mcp)) },
                     )
                     item(
                         onClick = { navController.navigate(Screen.Extensions) },
-                        leadingContent = { CardGroupIcon(HugeIcons.Package, containerColor, contentColor) },
+                        leadingContent = { CardGroupIcon(HugeIcons.Package, containerColor = containerColor, contentColor = contentColor) },
                         supportingContent = { Text(stringResource(R.string.setting_page_extensions_desc)) },
                         headlineContent = { Text(stringResource(R.string.setting_page_extensions)) },
                     )
@@ -317,25 +318,25 @@ fun SettingPage(vm: SettingVM = koinViewModel()) {
                 CardGroup(title = { Text(stringResource(R.string.setting_category_browser)) }) {
                     item(
                         onClick = { navController.navigate(Screen.SettingSearch) },
-                        leadingContent = { CardGroupIcon(HugeIcons.GlobalSearch, containerColor, contentColor) },
+                        leadingContent = { CardGroupIcon(HugeIcons.GlobalSearch, containerColor = containerColor, contentColor = contentColor) },
                         supportingContent = { Text(stringResource(R.string.setting_page_search_service_desc)) },
                         headlineContent = { Text(stringResource(R.string.setting_page_search_service)) },
                     )
                     item(
                         onClick = { navController.navigate(Screen.SettingWeb) },
-                        leadingContent = { CardGroupIcon(HugeIcons.ServerStack01, containerColor, contentColor) },
+                        leadingContent = { CardGroupIcon(HugeIcons.ServerStack01, containerColor = containerColor, contentColor = contentColor) },
                         supportingContent = { Text(stringResource(R.string.setting_page_web_server_desc)) },
                         headlineContent = { Text(stringResource(R.string.setting_page_web_server)) },
                     )
                     item(
                         onClick = { navController.navigate(Screen.SettingSpeech) },
-                        leadingContent = { CardGroupIcon(HugeIcons.Megaphone01, containerColor, contentColor) },
+                        leadingContent = { CardGroupIcon(HugeIcons.Megaphone01, containerColor = containerColor, contentColor = contentColor) },
                         supportingContent = { Text(stringResource(R.string.setting_page_tts_service_desc)) },
                         headlineContent = { Text(stringResource(R.string.setting_page_tts_service)) },
                     )
                     item(
                         onClick = { navController.navigate(Screen.SettingMedia) },
-                        leadingContent = { CardGroupIcon(HugeIcons.ImageUpload, containerColor, contentColor) },
+                        leadingContent = { CardGroupIcon(HugeIcons.ImageUpload, containerColor = containerColor, contentColor = contentColor) },
                         supportingContent = { Text(stringResource(R.string.setting_page_media_desc)) },
                         headlineContent = { Text(stringResource(R.string.setting_page_media)) },
                     )
@@ -349,7 +350,7 @@ fun SettingPage(vm: SettingVM = koinViewModel()) {
                 CardGroup(title = { Text(stringResource(R.string.setting_category_notifications)) }) {
                     item(
                         onClick = { navController.navigate(Screen.SettingPreferencesNotification) },
-                        leadingContent = { CardGroupIcon(HugeIcons.Megaphone01, containerColor, contentColor) },
+                        leadingContent = { CardGroupIcon(HugeIcons.Megaphone01, containerColor = containerColor, contentColor = contentColor) },
                         supportingContent = { Text(stringResource(R.string.setting_page_preferences_notification_desc)) },
                         headlineContent = { Text(stringResource(R.string.setting_page_preferences_notification)) },
                     )
@@ -362,13 +363,13 @@ fun SettingPage(vm: SettingVM = koinViewModel()) {
                 val contentColor = MaterialTheme.colorScheme.onSecondaryContainer
                 CardGroup(title = { Text(stringResource(R.string.setting_category_security)) }) {
                     item(
-                        leadingContent = { CardGroupIcon(HugeIcons.SecurityLock, containerColor, contentColor) },
+                        leadingContent = { CardGroupIcon(HugeIcons.SecurityLock, containerColor = containerColor, contentColor = contentColor) },
                         supportingContent = { Text(stringResource(R.string.setting_security_message)) },
                         headlineContent = { Text(stringResource(R.string.setting_category_security)) },
                     )
                     item(
                         onClick = { navController.navigate(Screen.SettingPreferencesNetwork) },
-                        leadingContent = { CardGroupIcon(HugeIcons.ServerStack01, containerColor, contentColor) },
+                        leadingContent = { CardGroupIcon(HugeIcons.ServerStack01, containerColor = containerColor, contentColor = contentColor) },
                         supportingContent = { Text(stringResource(R.string.setting_page_preferences_network_desc)) },
                         headlineContent = { Text(stringResource(R.string.setting_page_preferences_network)) },
                     )
@@ -382,7 +383,7 @@ fun SettingPage(vm: SettingVM = koinViewModel()) {
                 CardGroup(title = { Text(stringResource(R.string.setting_category_storage)) }) {
                     item(
                         onClick = { navController.navigate(Screen.SettingFiles) },
-                        leadingContent = { CardGroupIcon(HugeIcons.ImageUpload, containerColor, contentColor) },
+                        leadingContent = { CardGroupIcon(HugeIcons.ImageUpload, containerColor = containerColor, contentColor = contentColor) },
                         supportingContent = {
                             if (storageState.first == -1) {
                                 Text(stringResource(R.string.calculating))
@@ -400,7 +401,7 @@ fun SettingPage(vm: SettingVM = koinViewModel()) {
                     )
                     item(
                         onClick = { navController.navigate(Screen.Backup) },
-                        leadingContent = { CardGroupIcon(HugeIcons.Database02, containerColor, contentColor) },
+                        leadingContent = { CardGroupIcon(HugeIcons.Database02, containerColor = containerColor, contentColor = contentColor) },
                         supportingContent = { Text(stringResource(R.string.setting_page_data_backup_desc)) },
                         headlineContent = { Text(stringResource(R.string.setting_page_data_backup)) },
                     )
@@ -413,13 +414,13 @@ fun SettingPage(vm: SettingVM = koinViewModel()) {
                 val contentColor = MaterialTheme.colorScheme.onSecondaryContainer
                 CardGroup(title = { Text(stringResource(R.string.setting_category_privacy)) }) {
                     item(
-                        leadingContent = { CardGroupIcon(HugeIcons.Shield01, containerColor, contentColor) },
+                        leadingContent = { CardGroupIcon(HugeIcons.Shield01, containerColor = containerColor, contentColor = contentColor) },
                         supportingContent = { Text(stringResource(R.string.setting_privacy_message)) },
                         headlineContent = { Text(stringResource(R.string.setting_category_privacy)) },
                     )
                     item(
                         onClick = { navController.navigate(Screen.Log) },
-                        leadingContent = { CardGroupIcon(HugeIcons.Book01, containerColor, contentColor) },
+                        leadingContent = { CardGroupIcon(HugeIcons.Book01, containerColor = containerColor, contentColor = contentColor) },
                         supportingContent = { Text(stringResource(R.string.setting_page_request_logs_desc)) },
                         headlineContent = { Text(stringResource(R.string.setting_page_request_logs)) },
                     )
@@ -433,7 +434,7 @@ fun SettingPage(vm: SettingVM = koinViewModel()) {
                 CardGroup(title = { Text(stringResource(R.string.setting_category_accessibility)) }) {
                     formItem(
                         headlineContent = { Text(stringResource(R.string.setting_display_page_font_size_title)) },
-                        leadingContent = { CardGroupIcon(HugeIcons.Text, containerColor, contentColor) },
+                        leadingContent = { CardGroupIcon(HugeIcons.Book01, containerColor = containerColor, contentColor = contentColor) },
                         trailingContent = { CardGroupValue("${(settings.displaySetting.fontSizeRatio * 100).toInt()}%") },
                     ) {
                         androidx.compose.material3.Slider(
@@ -450,7 +451,7 @@ fun SettingPage(vm: SettingVM = koinViewModel()) {
                     }
                     item(
                         onClick = { navController.navigate(Screen.SettingPreferencesUI) },
-                        leadingContent = { CardGroupIcon(HugeIcons.LookTop, containerColor, contentColor) },
+                        leadingContent = { CardGroupIcon(HugeIcons.LookTop, containerColor = containerColor, contentColor = contentColor) },
                         supportingContent = { Text(stringResource(R.string.setting_page_preferences_ui_desc)) },
                         headlineContent = { Text(stringResource(R.string.setting_page_preferences_ui)) },
                     )
@@ -463,7 +464,7 @@ fun SettingPage(vm: SettingVM = koinViewModel()) {
                 val contentColor = MaterialTheme.colorScheme.onTertiaryContainer
                 CardGroup(title = { Text(stringResource(R.string.setting_category_subscription)) }) {
                     item(
-                        leadingContent = { CardGroupIcon(HugeIcons.Rocket01, containerColor, contentColor) },
+                        leadingContent = { CardGroupIcon(HugeIcons.Rocket01, containerColor = containerColor, contentColor = contentColor) },
                         supportingContent = { Text(stringResource(R.string.setting_subscription_message)) },
                         headlineContent = { Text(stringResource(R.string.setting_category_subscription)) },
                     )
@@ -481,13 +482,13 @@ fun SettingPage(vm: SettingVM = koinViewModel()) {
                 CardGroup(title = { Text(stringResource(R.string.setting_category_about)) }) {
                     item(
                         onClick = { navController.navigate(Screen.SettingAbout) },
-                        leadingContent = { CardGroupIcon(HugeIcons.Clapping01, containerColor, contentColor) },
+                        leadingContent = { CardGroupIcon(HugeIcons.Clapping01, containerColor = containerColor, contentColor = contentColor) },
                         supportingContent = { Text(stringResource(R.string.setting_page_about_desc)) },
                         headlineContent = { Text(stringResource(R.string.setting_page_about)) },
                     )
                     item(
                         onClick = { navController.navigate(Screen.QuickStart) },
-                        leadingContent = { CardGroupIcon(HugeIcons.Rocket01, containerColor, contentColor) },
+                        leadingContent = { CardGroupIcon(HugeIcons.Rocket01, containerColor = containerColor, contentColor = contentColor) },
                         supportingContent = { Text(stringResource(R.string.setting_page_quick_start_desc)) },
                         headlineContent = { Text(stringResource(R.string.setting_page_quick_start)) },
                     )
@@ -502,7 +503,7 @@ fun SettingPage(vm: SettingVM = koinViewModel()) {
                                 Toast.makeText(context, noShareApp, Toast.LENGTH_SHORT).show()
                             }
                         },
-                        leadingContent = { CardGroupIcon(HugeIcons.Share04, containerColor, contentColor) },
+                        leadingContent = { CardGroupIcon(HugeIcons.Share04, containerColor = containerColor, contentColor = contentColor) },
                         supportingContent = { Text(stringResource(R.string.setting_page_share_desc)) },
                         headlineContent = { Text(stringResource(R.string.setting_page_share)) },
                     )
