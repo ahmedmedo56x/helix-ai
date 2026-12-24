@@ -26,7 +26,7 @@ import me.helix.ai.data.datastore.Settings
 import okhttp3.OkHttpClient
 import okhttp3.Request
 
-private const val API_URL = "https://updates.helix-ai.com/"
+private const val API_URL = "https://api.github.com/repos/ahmedmedo56x/helix-ai/releases/latest"
 
 class UpdateChecker(
     private val client: OkHttpClient,
@@ -70,9 +70,17 @@ class UpdateChecker(
                             .build()
                     ).await()
                     if (response.isSuccessful) {
-                        json.decodeFromString<UpdateInfo>(response.body.string())
+                        json.decodeFromString<GithubRelease>(response.body.string()).toUpdateInfo()
+                    } else if (response.code == 404) {
+                        // No published release yet: treat as up-to-date instead of showing an error card
+                        UpdateInfo(
+                            version = BuildConfig.VERSION_NAME,
+                            publishedAt = "1970-01-01T00:00:00Z",
+                            changelog = "",
+                            downloads = emptyList(),
+                        )
                     } else {
-                        throw Exception("Failed to fetch update info")
+                        throw Exception("Failed to fetch update info (HTTP ${response.code})")
                     }
                 } catch (e: Exception) {
                     throw Exception("Failed to fetch update info", e)
@@ -106,6 +114,36 @@ class UpdateChecker(
         }
     }
 }
+
+@Serializable
+private data class GithubRelease(
+    val tag_name: String,
+    val published_at: String,
+    val body: String? = null,
+    val assets: List<GithubReleaseAsset> = emptyList(),
+) {
+    fun toUpdateInfo(): UpdateInfo = UpdateInfo(
+        version = tag_name.removePrefix("v"),
+        publishedAt = published_at,
+        changelog = body.orEmpty(),
+        downloads = assets
+            .filter { it.name.endsWith(".apk", ignoreCase = true) }
+            .map {
+                UpdateDownload(
+                    name = it.name,
+                    url = it.browser_download_url,
+                    size = "%.1f MB".format(it.size / 1024.0 / 1024.0),
+                )
+            },
+    )
+}
+
+@Serializable
+private data class GithubReleaseAsset(
+    val name: String,
+    val browser_download_url: String,
+    val size: Long = 0,
+)
 
 @Serializable
 data class UpdateDownload(

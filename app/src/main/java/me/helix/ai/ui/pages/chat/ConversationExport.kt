@@ -584,7 +584,7 @@ private fun ExportedChatImage(
                                 fontWeight = androidx.compose.ui.text.font.FontWeight.Bold
                             )
                             Text(
-                                text = "${LocalDateTime.now().toLocalString()}  helix-ai.com",
+                                text = "${LocalDateTime.now().toLocalString()}  github.com/ahmedmedo56x/helix-ai",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )

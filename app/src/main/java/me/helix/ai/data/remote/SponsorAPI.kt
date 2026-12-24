@@ -16,7 +16,7 @@ interface SponsorAPI {
         fun create(httpClient: OkHttpClient): SponsorAPI {
             return Retrofit.Builder()
                 .client(httpClient)
-                .baseUrl("https://sponsors.helix-ai.com")
+                .baseUrl("https://sponsors.rikka-ai.com")
                 .addConverterFactory(JsonInstant.asConverterFactory("application/json".toMediaType()))
                 .build()
                 .create(SponsorAPI::class.java)
