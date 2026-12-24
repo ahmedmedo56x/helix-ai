@@ -72,7 +72,7 @@ class AwsSignatureV4Test {
         ).substringBefore('?')
 
         assertEquals(
-            "https://rikka-hub.oss-cn-beijing.aliyuncs.com/rikkahub_uploads/a.png",
+            "https://helix-hub.oss-cn-beijing.aliyuncs.com/helix_uploads/a.png",
             url("oss-cn-beijing.aliyuncs.com"),
         )
         // 显式写了 http:// 的（内网自建服务）保持不变

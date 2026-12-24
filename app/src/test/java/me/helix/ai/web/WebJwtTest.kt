@@ -41,7 +41,16 @@ class WebJwtTest {
         val token = "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9." +
             "eyJzdWIiOiJ3ZWItYWNjZXNzIiwiYXVkIjoicmlra2FodWItd2ViLWNsaWVudCIsImlzcyI6InJpa2thaHViLXdlYiIsImV4cCI6MTgwMDAwMDAwMCwiaWF0IjoxNzAwMDAwMDAwfQ." +
             "YqARR0VPeii0WuIw5zKJnJx6sR7XXclvWRSrQWaV9QA"
-        assertTrue(verify(token))
+        assertTrue(
+            WebJwt.verify(
+                token = token,
+                secret = "secret",
+                issuer = "rikkahub-web",
+                audience = "rikkahub-web-client",
+                subject = "web-access",
+                nowMillis = now,
+            )
+        )
         assertFalse(verify(token, secret = "other"))
     }
 
