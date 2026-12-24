@@ -14,9 +14,11 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -199,12 +201,47 @@ internal fun ModelSelectorButton(
     state: ModelListState,
     modifier: Modifier = Modifier,
     onlyIcon: Boolean = false,
+    compactName: Boolean = false,
     allowClear: Boolean = false,
     onClear: () -> Unit = {},
 ) {
     val model = state.currentModel
 
-    if (!onlyIcon) {
+    if (compactName) {
+        Surface(
+            onClick = { state.open() },
+            modifier = modifier
+                .heightIn(min = 30.dp)
+                .widthIn(max = 148.dp),
+            shape = CircleShape,
+            color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        ) {
+            Row(
+                modifier = Modifier.padding(horizontal = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                if (model != null) {
+                    AutoAIIcon(
+                        name = model.modelId,
+                        modifier = Modifier.size(18.dp),
+                        color = Color.Transparent,
+                    )
+                }
+                Text(
+                    text = model?.displayName ?: stringResource(R.string.model_list_select_model),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    style = MaterialTheme.typography.labelMedium,
+                )
+                Icon(
+                    imageVector = HugeIcons.ArrowDown01,
+                    contentDescription = null,
+                    modifier = Modifier.size(14.dp),
+                )
+            }
+        }
+    } else if (!onlyIcon) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
         ) {

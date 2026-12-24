@@ -1990,7 +1990,7 @@
   <string name="chat_generation_provider_busy">Provider is temporarily busy</string>
   <string name="agent_code_description">Dedicated coding workspace. Use assistants and workspaces to generate, explain, review and debug code.</string>
   <string name="agent_code_item_assistants">Coding Assistants</string>
-  <string name="agent_code_item_workspace">Workspace & Terminal</string>
+  <string name="agent_code_item_workspace">Workspace &amp; Terminal</string>
   <string name="agent_code_title">Agent Code</string>
   <string name="library_description">Saved messages and files in one place.</string>
   <string name="library_item_files">Files</string>

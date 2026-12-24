@@ -13,7 +13,6 @@ import androidx.compose.foundation.content.ReceiveContentListener
 import androidx.compose.foundation.content.consume
 import androidx.compose.foundation.content.contentReceiver
 import androidx.compose.foundation.content.hasMediaType
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -33,7 +32,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
@@ -279,6 +277,8 @@ fun ChatInput(
                         onSendMessage = { sendMessage() },
                     )
 
+                    // HELIX AI composer order (RTL right -> left, LTR mirrored automatically):
+                    // Add (+), compact model selector, microphone, [secondary controls], Send.
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -286,44 +286,6 @@ fun ChatInput(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(4.dp),
                     ) {
-                        Row(
-                            modifier = Modifier.weight(1f),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(2.dp),
-                        ) {
-                            Row(
-                                modifier = Modifier
-                                    .weight(1f, fill = false)
-                                    .horizontalScroll(rememberScrollState()),
-                                horizontalArrangement = Arrangement.spacedBy(2.dp)
-                            ) {
-                                // Model Picker
-                                ModelSelectorButton(
-                                    state = modelListState,
-                                    onlyIcon = true,
-                                    modifier = Modifier,
-                                )
-
-                                // Reasoning
-                                if (chatModel?.abilities?.contains(ModelAbility.REASONING) == true) {
-                                    ReasoningButton(
-                                        reasoningLevel = assistant.reasoningLevel,
-                                        onUpdateReasoningLevel = {
-                                            onUpdateAssistant(assistant.copy(reasoningLevel = it))
-                                        },
-                                        onlyIcon = true,
-                                    )
-                                }
-                            }
-
-                            if (runningBackgroundTasks > 0) {
-                                BackgroundTasksButton(
-                                    running = runningBackgroundTasks,
-                                    onClick = onShowBackgroundTasks,
-                                )
-                            }
-                        }
-
                         ActionIconButton(
                             onClick = onMoreClick
                         ) {
@@ -332,6 +294,12 @@ fun ChatInput(
                                 contentDescription = stringResource(R.string.more_options)
                             )
                         }
+
+                        ModelSelectorButton(
+                            state = modelListState,
+                            compactName = true,
+                            modifier = Modifier.weight(1f, fill = false),
+                        )
 
                         if (!voiceState.isActive && (asrState.isAvailable || asrState.isRecording)) {
                             AsrButton(
@@ -355,6 +323,25 @@ fun ChatInput(
                                         ASRStatus.Connecting, ASRStatus.Stopping -> {}
                                     }
                                 }
+                            )
+                        }
+
+                        Spacer(Modifier.weight(1f))
+
+                        if (runningBackgroundTasks > 0) {
+                            BackgroundTasksButton(
+                                running = runningBackgroundTasks,
+                                onClick = onShowBackgroundTasks,
+                            )
+                        }
+
+                        if (chatModel?.abilities?.contains(ModelAbility.REASONING) == true) {
+                            ReasoningButton(
+                                reasoningLevel = assistant.reasoningLevel,
+                                onUpdateReasoningLevel = {
+                                    onUpdateAssistant(assistant.copy(reasoningLevel = it))
+                                },
+                                onlyIcon = true,
                             )
                         }
 
