@@ -75,6 +75,7 @@ import me.rerere.hugeicons.stroke.Sorting01
 import me.rerere.hugeicons.stroke.Sparkles
 import me.rerere.hugeicons.stroke.Tick01
 import me.rerere.hugeicons.stroke.TransactionHistory
+import me.rerere.hugeicons.stroke.User01
 import me.helix.ai.BuildConfig
 import me.helix.ai.R
 import me.helix.ai.Screen
@@ -486,13 +487,37 @@ fun ChatDrawerContent(
 
                 DrawerAction(
                     icon = {
-                        Icon(HugeIcons.ChartColumn, "统计数据")
+                        Icon(HugeIcons.ChartColumn, stringResource(R.string.stats_page_title))
                     },
                     label = {
-                        Text("统计数据")
+                        Text(stringResource(R.string.stats_page_title))
                     },
                     onClick = {
                         navController.navigate(Screen.Stats)
+                    },
+                )
+
+                DrawerAction(
+                    icon = {
+                        Icon(HugeIcons.User01, stringResource(R.string.user_default_name))
+                    },
+                    label = {
+                        Text(stringResource(R.string.setting_category_account))
+                    },
+                    onClick = {
+                        navController.navigate(Screen.Profile)
+                    },
+                )
+
+                DrawerAction(
+                    icon = {
+                        Icon(HugeIcons.Rocket01, stringResource(R.string.setting_category_subscription))
+                    },
+                    label = {
+                        Text(stringResource(R.string.setting_category_subscription))
+                    },
+                    onClick = {
+                        navController.navigate(Screen.Setting)
                     },
                 )
 
