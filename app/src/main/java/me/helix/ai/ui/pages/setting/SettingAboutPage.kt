@@ -205,9 +205,9 @@ fun SettingAboutPage() {
                     val contentColor = MaterialTheme.colorScheme.onTertiaryContainer
                     CardGroup {
                         item(
-                            onClick = { context.openUrl("https://helix-ai.com/") },
+                            onClick = { context.openUrl("https://github.com/ahmedmedo56x/helix-ai") },
                             leadingContent = { CardGroupIcon(HugeIcons.Earth, containerColor = containerColor, contentColor = contentColor) },
-                            supportingContent = { Text("https://helix-ai.com") },
+                            supportingContent = { Text("https://github.com/ahmedmedo56x/helix-ai") },
                             headlineContent = { Text(stringResource(R.string.about_page_website)) },
                         )
                         item(
